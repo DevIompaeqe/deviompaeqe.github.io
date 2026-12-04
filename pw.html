@@ -141,7 +141,7 @@
 
 <div class="breakdown" id="precast">
   <h3><span class="num">04</span>Aim previews</h3>
-  <p>While an ability is being aimed, the Precast module shows what will happen, using the same targeting and data the cast will use, so the preview can't disagree with the result. Visualizers can be combined: a <b>ground area</b> with a <b>target highlight</b>, <b>ghost actors</b> showing exactly what a pattern will spawn, or a <b>projectile path</b> that follows the projectile's real speed, gravity and what it would pass through.</p>
+  <p>While an ability is being aimed, the Precast module shows what will happen, using the same targeting and data the cast will use. Visualizers can be combined: a <b>ground area</b> with a <b>target highlight</b>, <b>ghost actors</b> showing exactly what a pattern will spawn, or a <b>projectile path</b> that follows the projectile's real speed, gravity and what it would pass through.</p>
   <p>With <b>Show To Others</b>, other players see the caster's aim as well, filtered by team, so allies can read a big area spell before it lands. A bot's precast shows the same way.</p>
   <div class="two">
     <figure><img src="img/play-meteor-aim.jpg" alt="Meteor Shower being aimed: an area on the ground and the dummy inside it highlighted" loading="lazy"><figcaption><b>Meteor Shower being aimed:</b> its radius on the ground, and the dummy inside it highlighted.</figcaption></figure>
@@ -152,7 +152,7 @@
 <div class="breakdown" id="actions">
   <h3><span class="num">05</span>Actions and movement</h3>
   <p>Action modules do the work: an instant effect on resolved targets, one or many spawned actors, single or multiple projectiles, an aura, or starting other abilities so a combo can be split into parts that hand their aim and values over. Where things appear is decided by <b>pattern policies</b>: line, circle, rings, grid and random for spawns; fan and random spread for projectiles. Counts can grow with the ability's level, and spawns can snap to the ground, face the caster or run in sequence.</p>
-  <p>The <b>Movement</b> module moves the caster with a style: dash, leap, launch, rush (which can catch and carry the first enemy it meets), phase dash through characters, push or teleport. <b>Forced moves</b> (knockback, pull, lift, push) are data entries that the ability's effects start on their targets, and a target can refuse them, as an immovable boss does. Every move runs as root motion that starts on the same client move on both machines, so a moved player isn't corrected back.</p>
+  <p>The <b>Movement</b> module moves the caster with a style: dash, leap, launch, rush (which can catch and carry the first enemy it meets), phase dash through characters, push or teleport. <b>Forced moves</b> (knockback, pull, lift, push) are data entries that the ability's effects start on their targets, and a target can refuse them, as an immovable boss does. Every move runs as root motion that starts on the same client move on both machines.</p>
   <div class="two">
     <figure><img src="img/play-ringoffire.jpg" alt="Ring of Fire: flame pieces placed in a ring around the caster" loading="lazy"><figcaption><b>Ring of Fire:</b> 20 pieces from a Rings pattern, snapped to the ground.</figcaption></figure>
     <figure><img src="img/play-volley.jpg" alt="Volley: five bolts fanning out from the caster's hand" loading="lazy"><figcaption><b>Volley:</b> a fan of bolts, one more per level.</figcaption></figure>
@@ -167,7 +167,7 @@
   <ul>
     <li><b>Predicted actors:</b> the casting player spawns its own copy of a projectile or actor at once. When the server's actor arrives, it either takes over, or stays hidden while the predicted copy finishes what it started. A rejected cast removes its predicted actors, and a predicted projectile eases onto the server's flight.</li>
     <li><b>Clocks that agree:</b> casts, charges and ticks run on prediction keys, so the server's copy finishes on its own clock instead of being cut short by a late message.</li>
-    <li><b>Built for real latency:</b> prediction is designed to stay right up to 200–250 ms; above that, small corrections are allowed, but nothing ever gets stuck or refused.</li>
+    <li><b>Built for real latency:</b> prediction is designed to stay right up to 200–250 ms; above that, small corrections are allowed.</li>
   </ul>
   <details><summary>Show code: the server's actor meets the predicted one</summary><pre><code>void UPWPredictedActorSubsystem::ServerActorArrived(AActor* ServerActor, const int32 Key, const int32 Index, const bool bPredictedStays)
 {
