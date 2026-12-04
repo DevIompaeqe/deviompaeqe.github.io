@@ -36,11 +36,9 @@
   <div class="eyebrow">At a glance</div>
   <h2>What PW is</h2>
   <p class="lead">Unreal's Gameplay Ability System (GAS) handles replication, attributes and effects well, but every ability is still hand-written graph or C++ code. PW keeps GAS underneath and gives it a designer-facing layer: an ability is a list of modules, each doing one job, all of them networked and client-predicted.</p>
-  <div class="stats">
+  <div class="stats" style="grid-template-columns:repeat(2,1fr)">
     <div><b>25</b><span>ability modules</span></div>
     <div><b>28</b><span>example abilities</span></div>
-    <div><b>352</b><span>automated tests</span></div>
-    <div><b>~40k</b><span>lines of C++, plus ~21k lines of tests</span></div>
   </div>
   <p style="margin-top:22px">It is a suite of plugins: the ability core and its editor module, spell actors (projectiles and other spawned actors), a teams and factions plugin for relationship-based targeting, and shared libraries for input, logging and timers. An example project of 28 abilities in a third-person shooter setup serves as both demo and templates.</p>
 </div></section>
