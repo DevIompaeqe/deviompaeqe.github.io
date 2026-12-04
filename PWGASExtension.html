@@ -32,6 +32,15 @@
   </div>
 </div></header>
 
+<section id="origin"><div class="wrap">
+  <div class="eyebrow">Origin</div>
+  <h2>How PW was born</h2>
+  <p class="lead">I wanted to show what I can do as a gameplay programmer, so I started ProjectW: a top-down multiplayer spell arena in the spirit of Warcraft III's Warlock. I built it on GAS. It was the right system for the job, but still far too complex to build abilities on directly.</p>
+  <p>So I simplified it first. I split my ability system component into focused parts and wrote the ability systems and helper libraries around it. It took months to get to the point of making the abilities themselves, so I looked for existing tools that could speed that part up. All I found were data-driven ability tools: one data asset per ability with tens of checkboxes and hundreds of fields, most of them unused by any given ability. I couldn't accept that, so I wrote ProjectW's abilities on parent classes for each kind of ability instead: channelling, charged, passive and so on.</p>
+  <p>That worked until I wanted to reuse something. Every shared value went into a base class, and then every ability had it: put a radius in the base class, and a single-target ability carries a field it will never use. So I pulled the values out into <b>data modules</b>, starting with Radius. New abilities brought new behaviours, and an ability that spawns an actor couldn't keep that logic next to one that applies an effect directly; more subclasses couldn't split it cleanly. That gave the <b>action modules</b>: instant effect, actor and projectile spawners. Then I wanted to reuse all of it in a second game, a third-person shooter, and targeting built for a top-down game was wrong for it. That gave the <b>control modules</b>, starting with targeting, resolvers and aim previews.</p>
+  <p>Every step had the same goal: an ability should hold only the data and behaviour it actually uses. That can't be reached completely, but PW comes as close as I could get. Each ability carries just its own modules, instead of a pile of fields that exist for no reason.</p>
+</div></section>
+
 <section id="glance"><div class="wrap">
   <div class="eyebrow">At a glance</div>
   <h2>What PW is</h2>
